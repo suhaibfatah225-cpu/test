@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Business Landing Page</title>
+    <style>
+        /* Reset */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #b3bec4;
+            color: #333;
+            line-height: 1.6;
+        }
+        /* Header */
+        
+        header {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to right, #005b8b, #00b4d8);
+        }
+        
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+        
+        nav img {
+            width: 100px;
+            height: auto;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 6px 12px;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            background: #fff;
+            color: #0077b6;
+        }
+        /* Main */
+        
+        main {
+            display: flex;
+            padding: 60px 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: auto;
+            text-align: center;
+        }
+        
+        .content {
+            max-width: 600px;
+        }
+        
+        main h2 {
+            color: #023e8a;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        main p {
+            color: #555;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+        
+        .content button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            background: #0096c7;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: 0.3s;
+            color: #fff;
+        }
+        
+        .content button:hover {
+            background: #0077b6;
+        }
+        /* Features */
+        
+        .images {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 40px 20px;
+            flex-wrap: wrap;
+        }
+        
+        .images div {
+            text-align: center;
+            max-width: 300px;
+            border-radius: 10px;
+            background: #fff;
+            padding: 20px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .images img {
+            width: 120px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background: #00b4d8;
+            padding: 10px;
+            transition: 0.3s;
+            filter: grayscale(100%);
+        }
+        
+        .images img:hover {
+            background: #023e8a;
+            transform: scale(1.05);
+            filter: none;
+        }
+        
+        .images h2 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #023e8a;
+        }
+        
+        .images p {
+            font-size: 1rem;
+            color: #555;
+        }
+        /* Work Process */
+        
+        .process {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .process h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #023e8a;
+        }
+        
+        .process p {
+            color: #555;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .step {
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            width: 220px;
+            box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .step:hover {
+            transform: translateY(-8px);
+        }
+        
+        .step img {
+            width: 60px;
+            margin-bottom: 15px;
+        }
+        
+        .step h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #8e44ad;
+        }
+        
+        .step p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+        /* Testimonials */
+        
+        .testimonials-section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .test-header h1 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #023e8a;
+            margin-bottom: 15px;
+        }
+        
+        .test-header p {
+            font-size: 1rem;
+            color: #555;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+        
+        .testimonials-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .testimonial-card {
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            width: 350px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .testimonial-card>img {
+            width: 50px;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-card p {
+            font-size: 1rem;
+            color: #444;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .person img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+            margin-bottom: 10px;
+        }
+        
+        .person h3 {
+            margin: 0;
+            color: #8e44ad;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+        
+        .person h4 {
+            margin: 0;
+            color: #555;
+            font-size: 0.9rem;
+        }
+        /* Footer */
+        
+        footer {
+            background: linear-gradient(to right, #0077b6, #00b4d8);
+            color: #fff;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        footer h2 {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        footer p {
+            color: #e6f7ff;
+            font-size: 1rem;
+            max-width: 700px;
+            margin: 8px auto 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .social-link {
+            text-decoration: none;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: #fff;
+            color: #0077b6;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .social-link img {
+            width: 40px;
+            height: 40px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <img src="logo.png" alt="Company Logo" />
+            <ul>
+                <li><a href="#header">Home</a></li>
+                <li><a href="#feature">About</a></li>
+                <li><a href="#process">Work Process</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <main id="header">
+        <div class="content">
+            <h2>We provide the best strategy to grow your business</h2>
+            <p>
+                Softy Pinko is a professional Bootstrap 4.0 theme designed by TemplateMo for your company absolutely free of charge.
+            </p>
+            <button id="discover-btn">DISCOVER MORE</button>
+        </div>
+    </main>
+
+    <!-- Features -->
+    <section class="images" id="feature">
+        <div>
+            <img src="featured-item-01.png" alt="Modern Strategy" />
+            <h2>Modern Strategy</h2>
+            <p>Customize anything in this template to fit your website needs.</p>
+        </div>
+        <div>
+            <img src="featured-item-01.png" alt="Best Relationship" />
+            <h2>Best Relationship</h2>
+            <p>Contact us immediately if you have a question in mind.</p>
+        </div>
+        <div>
+            <img src="featured-item-01.png" alt="Ultimate Marketing" />
+            <h2>Ultimate Marketing</h2>
+            <p>You just need to tell your friends about our free template.</p>
+        </div>
+    </section>
+
+    <!-- Work Process -->
+    <section class="process" id="process">
+        <h2>Work Process</h2>
+        <p>
+            We follow a simple but effective workflow to deliver the best results for your project.
+        </p>
+        <div class="steps">
+            <div class="step">
+                <img src="work-process-item-01.png" alt="Ideas" />
+                <h3>Get Ideas</h3>
+                <p>Brainstorm and collect creative ideas for your project.</p>
+            </div>
+            <div class="step">
+                <img src="work-process-item-01.png" alt="Sketch" />
+                <h3>Sketch Up</h3>
+                <p>Visualize the project with initial sketches and drafts.</p>
+            </div>
+            <div class="step">
+                <img src="work-process-item-01.png" alt="Discuss" />
+                <h3>Discuss</h3>
+                <p>Collaborate with the team to refine ideas and plans.</p>
+            </div>
+            <div class="step">
+                <img src="work-process-item-01.png" alt="Revise" />
+                <h3>Revise</h3>
+                <p>Make adjustments and improve the project iteratively.</p>
+            </div>
+            <div class="step">
+                <img src="work-process-item-01.png" alt="Approve" />
+                <h3>Approve</h3>
+                <p>Review and approve the final version of the project.</p>
+            </div>
+            <div class="step">
+                <img src="work-process-item-01.png" alt="Launch" />
+                <h3>Launch</h3>
+                <p>Deliver and launch the finished project to the public.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="test-header" id="blog">
+            <h1>What do they say</h1>
+            <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. A facere quo, dolorem aliquid, natus harum pariatur dolore laudantium nobis
+            </p>
+        </div>
+
+        <div class="testimonials-row">
+            <div class="testimonial-card">
+                <img src="testimonial-icon.png" alt="Testimonial Icon" />
+                <p>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores ducimus exercitationem necessitatibus earum qui esse est officia itaque adipisci accusantium?
+                </p>
+                <div class="person">
+                    <img src="60x60.png" alt="Profile" />
+                    <h3>Mohamed Ali</h3>
+                    <h4>Company Manager</h4>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <img src="testimonial-icon.png" alt="Testimonial Icon" />
+                <p>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores ducimus exercitationem necessitatibus earum qui esse est officia itaque adipisci accusantium?
+                </p>
+                <div class="person">
+                    <img src="60x60.png" alt="Profile" />
+                    <h3>Ahmed Adil</h3>
+                    <h4>Managing Director</h4>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <img src="testimonial-icon.png" alt="Testimonial Icon" />
+                <p>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores ducimus exercitationem necessitatibus earum qui esse est officia itaque adipisci accusantium?
+                </p>
+                <div class="person">
+                    <img src="60x60.png" alt="Profile" />
+                    <h3>Tom Johne</h3>
+                    <h4>Chief Executive</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <h2>We can help you grow your business</h2>
+        <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati quidem voluptatum maiores placeat, vero molestias culpa quia ut distinctio omnis.
+        </p>
+
+        <div class="social-links">
+            <a href="https://www.facebook.com" target="_blank" class="social-link">
+                <img src="Facebook.png" alt="Facebook" />
+                <span>Facebook</span>
+            </a>
+
+            <a href="https://instagram.com" target="_blank" class="social-link">
+                <img src="Instgram (2).png" alt="Instagram" />
+                <span>Instagram</span>
+            </a>
+
+            <a href="https://wa.me/201234567890" target="_blank" class="social-link">
+                <img src="Wahtsapp.png" alt="WhatsApp" />
+                <span>WhatsApp</span>
+            </a>
+
+            <a href="mailto:srtjsrt@gmail.com" target="_blank" class="social-link">
+                <img src="Email.webp" alt="Email" />
+                <span>Email</span>
+            </a>
+        </div>
+    </footer>
+</body>
+
+</html>
